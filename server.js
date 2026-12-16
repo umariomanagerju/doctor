@@ -199,5 +199,10 @@ app.post('/api/announcements', async (req, res) => {
 
 app.get('/', (_req, res) => res.send('Doctor notebook API is running.'));
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log('Server listening on port ' + PORT));
+// روی Vercel خودش اپ را اجرا می‌کند؛ فقط وقتی مستقیم با node اجرا شود listen می‌کنیم
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log('Server listening on port ' + PORT));
+}
+
+module.exports = app;
